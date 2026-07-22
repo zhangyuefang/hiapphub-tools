@@ -1,0 +1,33 @@
+{
+  "id": "com.developer.my-tool",
+  "uuid": "00000000-0000-0000-0000-000000000000",
+  "name": "my-tool",
+  "names": { "zh-CN": "我的工具", "en-US": "My Tool" },
+  "version": "1.0.0",
+  "description": "工具描述",
+  "descriptions": { "zh-CN": "工具描述", "en-US": "Tool description" },
+  "introduction": "",
+  "introductions": {},
+  "changelog": [
+    { "version": "1.0.0", "date": "2026-07-15", "notes": "首次发布", "notesI18n": { "en-US": "Initial release" } }
+  ],
+  "author": "Developer",
+  "authorId": "",
+  "license": "MIT",
+  "homepage": "",
+  "icon": "wrench",
+  "entry": "index.html",
+  "category": "utility",
+  "tags": [],
+  "minShellVersion": "0.1.0",
+  "platforms": ["windows", "macos", "linux"],
+  "window": {
+    "width": 800,
+    "height": 600,
+    "resizable": true
+  },
+  "permissions": [],
+  "dependencies": {
+    "hal": []
+  }
+}

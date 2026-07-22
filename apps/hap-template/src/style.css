@@ -1,0 +1,81 @@
+.fs-plugin-container {
+  padding: var(--fs-space-md, 16px);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--fs-bg, #fff);
+  color: var(--fs-text, #1a1a1a);
+}
+
+.fs-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.fs-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--fs-border, #e5e7eb);
+  background: var(--fs-bg, #fff);
+  color: var(--fs-text, #1a1a1a);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.fs-btn:hover {
+  background: var(--fs-bg-secondary, #f5f5f5);
+}
+
+.fs-btn-primary {
+  background: var(--fs-primary, #3b82f6);
+  color: #fff;
+  border-color: var(--fs-primary, #3b82f6);
+}
+
+.fs-btn-primary:hover {
+  background: var(--fs-primary-hover, #2563eb);
+}
+
+.fs-split-panel {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.fs-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fs-panel-label {
+  font-size: 12px;
+  color: var(--fs-text-secondary, #666);
+  margin-bottom: 4px;
+}
+
+.fs-textarea {
+  width: 100%;
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--fs-border, #e5e7eb);
+  border-radius: 8px;
+  font-family: var(--fs-font-mono, monospace);
+  font-size: 13px;
+  resize: none;
+  background: var(--fs-bg, #fff);
+  color: var(--fs-text, #1a1a1a);
+  box-sizing: border-box;
+}
+
+.fs-textarea:focus {
+  outline: none;
+  border-color: var(--fs-primary, #3b82f6);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
