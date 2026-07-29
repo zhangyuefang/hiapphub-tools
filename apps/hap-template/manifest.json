@@ -17,15 +17,20 @@
   "homepage": "",
   "icon": "wrench",
   "entry": "index.html",
-  "category": "utility",
+  "category": "productivity",
   "tags": [],
   "minShellVersion": "0.1.0",
   "platforms": ["windows", "macos", "linux"],
-  "window": {
-    "width": 800,
-    "height": 600,
-    "resizable": true
-  },
+  "windows": [
+    {
+      "label": "main",
+      "title": "My Tool",
+      "entry": "index.html",
+      "width": 800,
+      "height": 600,
+      "resizable": true
+    }
+  ],
   "permissions": [],
   "dependencies": {
     "hal": []
