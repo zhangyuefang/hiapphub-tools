@@ -1,6 +1,6 @@
 {
   "name": "@hiapphub/create-hap",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/hiapphub/hiapphub-tools.git",
@@ -28,7 +28,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@hiapphub/hap-template-engine": "workspace:*"
+    "@hiapphub/hap-template-engine": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
