@@ -1,5 +1,5 @@
 {
-  "name": "create-hap",
+  "name": "@hiapphub/create-hap",
   "version": "0.2.0",
   "repository": {
     "type": "git",
