@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.hap
+*.hpl
+.DS_Store

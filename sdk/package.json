@@ -1,0 +1,38 @@
+{
+  "name": "@hiapphub/sdk",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hiapphub/hiapphub-tools.git",
+    "directory": "sdk"
+  },
+  "homepage": "https://hiapphub.com",
+  "description": "HiAppHub Automation SDK - programmatically control HAP applications",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "hiapphub",
+    "automation",
+    "sdk",
+    "hap"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fields": [
+    {
+      "key": "name",
+      "label": "工程名称",
+      "type": "text",
+      "required": true,
+      "validate": "^[a-z][a-z0-9-]*$"
+    },
+    {
+      "key": "description",
+      "label": "工程描述",
+      "type": "text",
+      "default": "A HAP workspace"
+    },
+    {
+      "key": "author",
+      "label": "作者",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

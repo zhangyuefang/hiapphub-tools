@@ -1,0 +1,28 @@
+{
+  "fields": [
+    {
+      "key": "name",
+      "label": "应用名称",
+      "type": "text",
+      "required": true,
+      "validate": "^[a-z][a-z0-9-]*$"
+    },
+    {
+      "key": "description",
+      "label": "应用描述",
+      "type": "text",
+      "default": "A HAP application"
+    },
+    {
+      "key": "framework",
+      "label": "UI 框架",
+      "type": "select",
+      "required": true,
+      "default": "react",
+      "options": [
+        { "value": "react", "label": "React" },
+        { "value": "vanilla", "label": "Vanilla (无框架)" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "create-hap",
+  "version": "0.2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hiapphub/hiapphub-tools.git",
+    "directory": "create-hap"
+  },
+  "homepage": "https://hiapphub.com",
+  "description": "CLI scaffolding tool for HiAppHub support libraries and apps",
+  "type": "module",
+  "bin": {
+    "create-hap": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "keywords": [
+    "hiapphub",
+    "hap",
+    "cli",
+    "scaffold"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@hiapphub/hap-template-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@hiapphub/hap-template-engine",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hiapphub/hiapphub-tools.git",
+    "directory": "hap-template-engine"
+  },
+  "homepage": "https://hiapphub.com",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./node": {
+      "import": "./dist/fs-node.js",
+      "types": "./dist/fs-node.d.ts"
+    },
+    "./hap": {
+      "import": "./dist/fs-hap.js",
+      "types": "./dist/fs-hap.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/fs-node.ts src/fs-hap.ts --format esm --dts",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "semver": "^7.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/semver": "^7.7.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.6.0",
+    "vitest": "^3.2.0"
+  }
+}

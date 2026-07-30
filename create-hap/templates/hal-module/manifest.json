@@ -1,0 +1,20 @@
+{
+  "uuid": "{{uuid}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "description": "{{description}}",
+  "author": "",
+  "category": "utility",
+  "permissions": [],
+  "min_shell_version": "0.1.0",
+  "functions": [
+    {
+      "name": "hello",
+      "description": "Returns a greeting message",
+      "params": [
+        { "name": "name", "type": "string", "description": "Name to greet" }
+      ],
+      "returns": { "type": "string", "description": "Greeting message" }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "key": "name",
+      "label": "模块名称",
+      "type": "text",
+      "required": true,
+      "validate": "^[a-z][a-z0-9-]*$"
+    },
+    {
+      "key": "description",
+      "label": "模块描述",
+      "type": "text",
+      "default": "A HAL native module"
+    },
+    {
+      "key": "crate_name",
+      "label": "Rust crate 名",
+      "type": "text",
+      "required": true,
+      "validate": "^[a-z][a-z0-9_]*$"
+    }
+  ]
+}

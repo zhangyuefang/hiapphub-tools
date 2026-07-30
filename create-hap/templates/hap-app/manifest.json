@@ -1,0 +1,49 @@
+{
+  "id": "com.developer.{{name}}",
+  "uuid": "{{uuid}}",
+  "name": "{{name}}",
+  "names": { "zh-CN": "{{name}}", "en-US": "{{name}}" },
+  "version": "1.0.0",
+  "description": "{{description}}",
+  "descriptions": { "zh-CN": "{{description}}", "en-US": "{{description}}" },
+  "author": "",
+  "authorId": "",
+  "license": "MIT",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "category": "developer",
+  "tags": [],
+  "minShellVersion": "0.1.0",
+  "windows": [
+    {
+      "label": "main",
+      "title": "{{name}}",
+      "icon": "icon.png",
+      "entry": "index.html",
+      "width": 800,
+      "height": 600,
+      "minWidth": 400,
+      "minHeight": 300,
+      "maxWidth": null,
+      "maxHeight": null,
+      "resizable": true,
+      "decorations": true,
+      "titleBarStyle": "default",
+      "position": "center",
+      "alwaysOnTop": false,
+      "skipTaskbar": false,
+      "transparent": false,
+      "fullscreen": false,
+      "maximized": false,
+      "visible": true,
+      "shadow": true,
+      "closeBehavior": "close",
+      "contentProtection": false,
+      "dragRegion": null
+    }
+  ],
+  "permissions": [],
+  "dependencies": {
+    "hal": []
+  }
+}
