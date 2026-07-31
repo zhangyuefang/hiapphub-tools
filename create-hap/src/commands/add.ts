@@ -6,7 +6,7 @@ import { resolveTypeAlias, generateUUID } from '../compat.js';
 import { createCliEngine } from '../engine-factory.js';
 
 const PROJECT_TYPES = [
-  { value: 'hap-app', display: 'hap-app     — Frontend application (.hap)' },
+  { value: 'hap-app', display: 'hap-app     — Frontend application (.hapk)' },
   { value: 'hal-module', display: 'hal-module  — Native module (.hpl)' },
 ];
 

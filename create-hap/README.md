@@ -37,7 +37,7 @@ create-hap add my-lib --type hal-module -y
 
 | 类型 | 别名 | 说明 |
 |------|------|------|
-| `hap-app` | `hap`, `app` | 前端应用插件 (.hap) |
+| `hap-app` | `hap`, `app` | 前端应用插件 (.hapk) |
 | `hal-module` | `hal`, `hpl`, `lib`, `module` | 原生模块 (.hpl) |
 
 ## 选项
