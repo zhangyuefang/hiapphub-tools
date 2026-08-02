@@ -35,6 +35,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('hap.triggerHmr', () => triggerHmr()),
     vscode.commands.registerCommand('hap.refreshApp', () => refreshApp()),
     vscode.commands.registerCommand('hap.showPreview', () => showPreviewPanel(context)),
+    vscode.commands.registerCommand('hap.eval', () => evalCommand()),
   );
 
   const config = vscode.workspace.getConfiguration('hap.devtools');
@@ -149,6 +150,13 @@ function handleCustomEvent(msg: { [key: string]: unknown }) {
     if (d?.file) vscode.window.setStatusBarMessage(`$(sync~spin) HMR: ${d.file}`, 2000);
   } else if (event === 'hap:hmr:done') {
     vscode.window.setStatusBarMessage('$(check) HMR complete', 2000);
+  } else if (event === 'hap:log') {
+    const d = msg.data as { level?: string; source?: string; message?: string } | undefined;
+    if (d?.message) {
+      const ts = new Date().toLocaleTimeString();
+      const lvl = (d.level || 'info').toUpperCase();
+      outputChannel.appendLine(`[${ts}] [${lvl}] [${d.source || 'app'}] ${d.message}`);
+    }
   }
   log(`Event: ${event}`);
 }
@@ -195,6 +203,7 @@ function showStatus() {
     { label: '$(globe) Set Locale' },
     { label: '$(sync) Trigger HMR' },
     { label: '$(refresh) Refresh App' },
+    { label: '$(terminal) Eval JS' },
     { label: '$(output) Show Log' },
     { label: '$(preview) Preview Panel' },
   ];
@@ -209,7 +218,46 @@ function showStatus() {
     else if (l.includes('Refresh')) refreshApp();
     else if (l.includes('Log')) outputChannel.show();
     else if (l.includes('Preview')) vscode.commands.executeCommand('hap.showPreview');
+    else if (l.includes('Eval')) evalCommand();
   });
+}
+
+async function evalCommand() {
+  if (!token) { vscode.window.showWarningMessage('HAP: Connect first'); return; }
+  const script = await vscode.window.showInputBox({ prompt: 'JavaScript to eval on device', value: 'document.title' });
+  if (!script) return;
+  const appId = appList.length > 0 ? appList[0].appId : '';
+  const { host, httpPort } = getConfig();
+  try {
+    const http = require('http');
+    const postData = JSON.stringify({ appId, script });
+    const data = await new Promise<string>((resolve, reject) => {
+      const req = http.request(`http://${host}:${httpPort}/api/v1/ohos/eval`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(postData) },
+      }, (res: { on: (e: string, cb: (d: Buffer) => void) => void }) => {
+        let body = '';
+        res.on('data', (chunk: Buffer) => { body += chunk; });
+        res.on('end', () => resolve(body));
+      });
+      req.on('error', reject);
+      req.setTimeout(12000, () => { req.destroy(); reject(new Error('timeout')); });
+      req.write(postData);
+      req.end();
+    });
+    const result = JSON.parse(data);
+    log(`Eval result: ${JSON.stringify(result)}`);
+    if (result.error) {
+      vscode.window.showWarningMessage(`Eval: ${result.error}`);
+    } else {
+      vscode.window.showInformationMessage(`Result: ${result.result || 'undefined'}`);
+    }
+    outputChannel.show();
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : String(e);
+    log(`Eval error: ${msg}`);
+    vscode.window.showErrorMessage(`Eval failed: ${msg}`);
+  }
 }
 
 async function fetchAppList() {

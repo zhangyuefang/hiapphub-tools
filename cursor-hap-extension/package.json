@@ -18,7 +18,8 @@
       { "command": "hap.sendLocale", "title": "HAP: Set Locale" },
       { "command": "hap.triggerHmr", "title": "HAP: Trigger HMR" },
       { "command": "hap.refreshApp", "title": "HAP: Refresh App" },
-      { "command": "hap.showPreview", "title": "HAP: Preview Panel" }
+      { "command": "hap.showPreview", "title": "HAP: Preview Panel" },
+      { "command": "hap.eval", "title": "HAP: Eval JS on Device" }
     ],
     "configuration": {
       "title": "HAP DevTools",
