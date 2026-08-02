@@ -1,0 +1,48 @@
+{
+  "name": "cursor-hap-extension",
+  "displayName": "HAP DevTools",
+  "description": "Connect Cursor/VSCode to HiAppHub DevTools for live development",
+  "version": "0.1.0",
+  "publisher": "hiapphub",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers", "Other"],
+  "activationEvents": ["workspaceContains:manifest.json", "workspaceContains:hap-workspace.json", "onCommand:hap.connect", "onCommand:hap.status", "onCommand:hap.showPreview", "onCommand:hap.triggerHmr", "onCommand:hap.showAppLogs", "onCommand:hap.refreshApp"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "hap.connect", "title": "HAP: Connect to DevTools" },
+      { "command": "hap.disconnect", "title": "HAP: Disconnect from DevTools" },
+      { "command": "hap.status", "title": "HAP: Show Connection Status" },
+      { "command": "hap.showLog", "title": "HAP: Show Log" },
+      { "command": "hap.showAppLogs", "title": "HAP: Show App Logs" },
+      { "command": "hap.listApps", "title": "HAP: List Running Apps" },
+      { "command": "hap.sendLocale", "title": "HAP: Set Locale" },
+      { "command": "hap.triggerHmr", "title": "HAP: Trigger HMR" },
+      { "command": "hap.refreshApp", "title": "HAP: Refresh App" },
+      { "command": "hap.showPreview", "title": "HAP: Preview Panel" }
+    ],
+    "configuration": {
+      "title": "HAP DevTools",
+      "properties": {
+        "hap.devtools.host": { "type": "string", "default": "127.0.0.1", "description": "DevTools WS host" },
+        "hap.devtools.wsPort": { "type": "number", "default": 19768, "description": "DevTools WS port" },
+        "hap.devtools.httpPort": { "type": "number", "default": 19769, "description": "DevTools HTTP API port" },
+        "hap.devtools.autoConnect": { "type": "boolean", "default": true, "description": "Auto-connect on workspace open" },
+        "hap.devtools.hmrOnSave": { "type": "boolean", "default": true, "description": "Send file change events on save for HMR" }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/ws": "^8.5.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
