@@ -6,7 +6,7 @@
   "publisher": "hiapphub",
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Debuggers", "Other"],
-  "activationEvents": ["workspaceContains:manifest.json", "workspaceContains:hap-workspace.json", "onCommand:hap.connect", "onCommand:hap.status", "onCommand:hap.showPreview", "onCommand:hap.triggerHmr", "onCommand:hap.refreshApp", "onCommand:hap.listApps", "onCommand:hap.sendLocale"],
+  "activationEvents": ["workspaceContains:manifest.json", "workspaceContains:hap-workspace.json" ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
